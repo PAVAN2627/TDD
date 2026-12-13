@@ -2,6 +2,11 @@
 
 A full-stack Event Ticket Booking System built with **Node.js/Express**, **Neon PostgreSQL**, and **React**. This project demonstrates TDD practices, clean architecture, and modern development workflows.
 
+## 🌐 Live Demo
+
+- **Frontend (Vercel):** https://frontend-teal-ten-60.vercel.app/
+- **Backend API (Render):** https://tdd-b001.onrender.com (Health check: https://tdd-b001.onrender.com/health)
+
 ## 📋 Project Overview
 
 EventHub India is a comprehensive ticket booking platform that allows:
