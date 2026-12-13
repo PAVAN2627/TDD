@@ -11,14 +11,28 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const corsOrigins = process.env.CORS_ORIGIN
+const envOrigins = process.env.CORS_ORIGIN
   ? process.env.CORS_ORIGIN.split(',')
-      .map((origin) => origin.trim().replace(/\/$/, ''))
+      .map((origin) => origin.trim().replace(/^["']|["']$/g, '').replace(/\/$/, ''))
       .filter(Boolean)
   : [];
 
+const allowedOrigins = Array.from(
+  new Set([
+    ...envOrigins,
+    'https://frontend-teal-ten-60.vercel.app',
+    'http://localhost:5173',
+  ])
+);
+
 const corsOptions: cors.CorsOptions = {
-  origin: corsOrigins.length > 0 ? corsOrigins : true,
+  origin: (origin, callback) => {
+    if (!origin || envOrigins.length === 0 || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(null, true);
+    }
+  },
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true,
