@@ -1,14 +1,14 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
-import Home from './Home';
+import Events from './Events';
 import { useEventsStore } from '@/stores/eventsStore';
 
 vi.mock('@/stores/eventsStore', () => ({
   useEventsStore: vi.fn(),
 }));
 
-describe('Home Page', () => {
+describe('Events Page', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
@@ -42,7 +42,7 @@ describe('Home Page', () => {
 
     render(
       <BrowserRouter>
-        <Home />
+        <Events />
       </BrowserRouter>
     );
 
@@ -60,7 +60,7 @@ describe('Home Page', () => {
 
     const { container } = render(
       <BrowserRouter>
-        <Home />
+        <Events />
       </BrowserRouter>
     );
 
@@ -77,7 +77,7 @@ describe('Home Page', () => {
 
     render(
       <BrowserRouter>
-        <Home />
+        <Events />
       </BrowserRouter>
     );
 
@@ -113,7 +113,7 @@ describe('Home Page', () => {
 
     render(
       <BrowserRouter>
-        <Home />
+        <Events />
       </BrowserRouter>
     );
 

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@/stores/authStore';
-import { Mail, Lock, User, Eye, EyeOff, Ticket, Sparkles, ArrowRight } from 'lucide-react';
+import { Mail, Lock, User, Eye, EyeOff, Ticket, Sparkles, ArrowRight, ArrowLeft } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function Register() {
@@ -36,7 +36,7 @@ export default function Register() {
     try {
       await register(email, password, name.trim());
       toast.success('Account created successfully!');
-      navigate('/');
+      navigate('/events');
     } catch (error: unknown) {
       const err = error as { response?: { data?: { error?: string } } };
       toast.error(err.response?.data?.error || 'Registration failed');
@@ -90,6 +90,14 @@ export default function Register() {
           </div>
 
           <div className="bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-200/80 p-6 sm:p-8 space-y-6">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-primary-600 transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Back to Home</span>
+            </Link>
+
             <div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Create account</h2>
               <p className="mt-1.5 text-sm text-slate-600">

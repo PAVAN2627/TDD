@@ -571,15 +571,16 @@ Coverage:    92.6% statements | 67.69% branches | 92.15% functions | 92.17% line
 ### Frontend Test Results
 
 ```
-Test Files:  4 passed, 4 total
-Tests:       16 passed, 16 total
-Time:        4.72 s
+Test Files:  5 passed, 5 total
+Tests:       18 passed, 18 total
+Time:        12.07 s
 ```
 
 - `src/lib/format.test.ts` (3 tests) — INR (`₹`) formatting
 - `src/components/BookForm.test.tsx` (7 tests) — Ticket selector controls
 - `src/components/BookingSuccessModal.test.tsx` (2 tests) — Celebration confirmation modal
-- `src/pages/Home.test.tsx` (4 tests) — Event listing, loading, empty & sold-out states
+- `src/pages/Landing.test.tsx` (2 tests) — Landing page View More auth routing
+- `src/pages/Events.test.tsx` (4 tests) — Event listing, loading, empty & sold-out states
 
 ## 🔮 Future Enhancements
 

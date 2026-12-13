@@ -10,7 +10,8 @@ export default function Layout() {
   const [userMenuOpen, setUserMenuOpen] = useState(false);
 
   const navItems = [
-    { path: '/', label: 'Events', icon: Compass },
+    { path: '/', label: 'Home', icon: Compass },
+    { path: '/events', label: 'Events', icon: Ticket },
     ...(user?.role === 'ADMIN' ? [{ path: '/admin/events', label: 'Admin', icon: Settings }] : []),
     { path: '/bookings', label: 'My Bookings', icon: Ticket },
   ];

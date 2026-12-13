@@ -31,7 +31,7 @@ const categories = [
   { value: 'THEATRE', label: 'Theatre' },
 ];
 
-export default function Home() {
+export default function Events() {
   const navigate = useNavigate();
   const { events, pagination, isLoading, fetchEvents } = useEventsStore();
   const { bookEvent } = useBookingsStore();
