@@ -12,10 +12,20 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 const corsOrigins = process.env.CORS_ORIGIN
-  ? process.env.CORS_ORIGIN.split(',').map((origin) => origin.trim()).filter(Boolean)
-  : true;
+  ? process.env.CORS_ORIGIN.split(',')
+      .map((origin) => origin.trim().replace(/\/$/, ''))
+      .filter(Boolean)
+  : [];
 
-app.use(cors({ origin: corsOrigins }));
+const corsOptions: cors.CorsOptions = {
+  origin: corsOrigins.length > 0 ? corsOrigins : true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true,
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 app.use(express.json());
 
 // Health check
