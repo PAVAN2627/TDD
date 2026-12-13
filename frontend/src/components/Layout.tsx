@@ -9,12 +9,17 @@ export default function Layout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
 
-  const navItems = [
-    { path: '/', label: 'Home', icon: Compass },
-    { path: '/events', label: 'Events', icon: Ticket },
-    ...(user?.role === 'ADMIN' ? [{ path: '/admin/events', label: 'Admin', icon: Settings }] : []),
-    { path: '/bookings', label: 'My Bookings', icon: Ticket },
-  ];
+  const navItems =
+    user?.role === 'ADMIN'
+      ? [
+          { path: '/', label: 'Home', icon: Compass },
+          { path: '/admin/events', label: 'Admin', icon: Settings },
+        ]
+      : [
+          { path: '/', label: 'Home', icon: Compass },
+          { path: '/events', label: 'Events', icon: Ticket },
+          { path: '/bookings', label: 'My Bookings', icon: Ticket },
+        ];
 
   const isPathActive = (path: string) =>
     location.pathname === path || (path !== '/' && location.pathname.startsWith(path));

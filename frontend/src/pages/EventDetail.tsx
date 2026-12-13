@@ -25,7 +25,8 @@ export default function EventDetail() {
   const navigate = useNavigate();
   const { fetchEvent } = useEventsStore();
   const { bookEvent } = useBookingsStore();
-  const { isAuthenticated } = useAuthStore();
+  const { isAuthenticated, user } = useAuthStore();
+  const isAdmin = user?.role === 'ADMIN';
   const [event, setEvent] = useState<Event | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -238,7 +239,16 @@ export default function EventDetail() {
             )}
           </div>
 
-          {canBook ? (
+          {isAdmin ? (
+            <div className="space-y-3">
+              <p className="text-sm text-slate-600">
+                Signed in as Administrator. Manage this event&apos;s details or seat capacity below.
+              </p>
+              <Link to={`/admin/events/${event.id}/edit`} className="btn-primary w-full py-3 text-center">
+                Edit Event
+              </Link>
+            </div>
+          ) : canBook ? (
             <div className="space-y-5">
               <BookForm
                 tickets={tickets}

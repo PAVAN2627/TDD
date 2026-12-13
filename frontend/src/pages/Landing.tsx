@@ -50,13 +50,15 @@ const CATEGORIES = [
 
 export default function Landing() {
   const navigate = useNavigate();
-  const { isAuthenticated } = useAuthStore();
+  const { isAuthenticated, user } = useAuthStore();
 
   const handleViewMore = () => {
-    if (isAuthenticated) {
-      navigate('/events');
-    } else {
+    if (!isAuthenticated) {
       navigate('/login');
+    } else if (user?.role === 'ADMIN') {
+      navigate('/admin/events');
+    } else {
+      navigate('/events');
     }
   };
 
@@ -98,6 +100,14 @@ export default function Landing() {
                 className="btn bg-white/10 hover:bg-white/20 text-white border border-white/20 px-7 py-3.5 text-base font-semibold rounded-xl backdrop-blur-sm"
               >
                 Create Free Account
+              </button>
+            ) : user?.role === 'ADMIN' ? (
+              <button
+                type="button"
+                onClick={() => navigate('/admin/events')}
+                className="btn bg-white/10 hover:bg-white/20 text-white border border-white/20 px-7 py-3.5 text-base font-semibold rounded-xl backdrop-blur-sm"
+              >
+                Admin Dashboard
               </button>
             ) : (
               <button

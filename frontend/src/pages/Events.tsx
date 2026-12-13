@@ -35,7 +35,8 @@ export default function Events() {
   const navigate = useNavigate();
   const { events, pagination, isLoading, fetchEvents } = useEventsStore();
   const { bookEvent } = useBookingsStore();
-  const { isAuthenticated } = useAuthStore();
+  const { isAuthenticated, user } = useAuthStore();
+  const isAdmin = user?.role === 'ADMIN';
   const [searchParams, setSearchParams] = useState<SearchParams>({
     page: 1,
     limit: 12,
@@ -324,7 +325,12 @@ export default function Events() {
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {events.map((event) => (
-              <EventCard key={event.id} event={event} onBook={() => openBookModal(event)} />
+              <EventCard
+                key={event.id}
+                event={event}
+                isAdmin={isAdmin}
+                onBook={() => openBookModal(event)}
+              />
             ))}
           </div>
 
@@ -457,7 +463,15 @@ export default function Events() {
   );
 }
 
-function EventCard({ event, onBook }: { event: Event; onBook: () => void }) {
+function EventCard({
+  event,
+  isAdmin,
+  onBook,
+}: {
+  event: Event;
+  isAdmin: boolean;
+  onBook: () => void;
+}) {
   const categoryStyles: Record<string, { badge: string; bar: string }> = {
     CONCERT: { badge: 'bg-purple-100 text-purple-800', bar: 'from-purple-500 to-pink-500' },
     CONFERENCE: { badge: 'bg-blue-100 text-blue-800', bar: 'from-blue-500 to-indigo-600' },
@@ -545,18 +559,27 @@ function EventCard({ event, onBook }: { event: Event; onBook: () => void }) {
             <Link to={`/events/${event.id}`} className="btn-secondary flex-1 text-center">
               Details
             </Link>
-            <button
-              type="button"
-              onClick={onBook}
-              disabled={isSoldOut || isPast}
-              className={`flex-1 ${
-                isSoldOut || isPast
-                  ? 'btn-secondary opacity-50 cursor-not-allowed'
-                  : 'btn-primary'
-              }`}
-            >
-              {isSoldOut ? 'Sold Out' : isPast ? 'Event Ended' : 'Book'}
-            </button>
+            {isAdmin ? (
+              <Link
+                to={`/admin/events/${event.id}/edit`}
+                className="btn-primary flex-1 text-center"
+              >
+                Edit Event
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={onBook}
+                disabled={isSoldOut || isPast}
+                className={`flex-1 ${
+                  isSoldOut || isPast
+                    ? 'btn-secondary opacity-50 cursor-not-allowed'
+                    : 'btn-primary'
+                }`}
+              >
+                {isSoldOut ? 'Sold Out' : isPast ? 'Event Ended' : 'Book'}
+              </button>
+            )}
           </div>
         </div>
       </div>

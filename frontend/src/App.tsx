@@ -11,7 +11,15 @@ import MyBookings from './pages/MyBookings';
 import AdminEvents from './pages/AdminEvents';
 import AdminEventForm from './pages/AdminEventForm';
 
-function ProtectedRoute({ children, requireAdmin = false }: { children: React.ReactNode; requireAdmin?: boolean }) {
+function ProtectedRoute({
+  children,
+  requireAdmin = false,
+  userOnly = false,
+}: {
+  children: React.ReactNode;
+  requireAdmin?: boolean;
+  userOnly?: boolean;
+}) {
   const { isAuthenticated, isLoading, user } = useAuthStore();
 
   if (isLoading) {
@@ -28,6 +36,10 @@ function ProtectedRoute({ children, requireAdmin = false }: { children: React.Re
 
   if (requireAdmin && user?.role !== 'ADMIN') {
     return <Navigate to="/events" replace />;
+  }
+
+  if (userOnly && user?.role === 'ADMIN') {
+    return <Navigate to="/admin/events" replace />;
   }
 
   return <>{children}</>;
@@ -67,7 +79,7 @@ function App() {
         <Route
           path="/bookings"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute userOnly>
               <MyBookings />
             </ProtectedRoute>
           }

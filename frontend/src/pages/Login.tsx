@@ -30,7 +30,8 @@ export default function Login() {
     try {
       await login(email, password);
       toast.success('Welcome back!');
-      navigate('/events');
+      const loggedInUser = useAuthStore.getState().user;
+      navigate(loggedInUser?.role === 'ADMIN' ? '/admin/events' : '/events');
     } catch (error: unknown) {
       const err = error as { response?: { data?: { error?: string } } };
       toast.error(err.response?.data?.error || 'Login failed');
