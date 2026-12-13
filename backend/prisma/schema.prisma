@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  // For Neon serverless, add connection pooling
+  // connection_limit = 5
+  // pool_timeout = 10
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  bookings  Booking[]
+}
+
+model Event {
+  id          String   @id @default(cuid())
+  eventCode   String   @unique
+  name        String
+  venue       String
+  category    Category
+  dateTime    DateTime
+  price       Decimal  @db.Decimal(10, 2)
+  seatsTotal  Int
+  seatsAvailable Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  bookings    Booking[]
+}
+
+model Booking {
+  id           String       @id @default(cuid())
+  userId       String
+  eventId      String
+  tickets      Int
+  totalPrice   Decimal      @db.Decimal(10, 2)
+  status       BookingStatus @default(CONFIRMED)
+  bookedAt     DateTime     @default(now())
+  cancelledAt  DateTime?
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event        Event        @relation(fields: [eventId], references: [id], onDelete: Cascade)
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Category {
+  CONCERT
+  CONFERENCE
+  SPORTS
+  THEATRE
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
