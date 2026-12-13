@@ -13,6 +13,26 @@ EventHub India is a comprehensive ticket booking platform that allows:
 - Secure JWT-based authentication
 - Real-time seat availability tracking
 
+## 📸 Screenshots
+
+### Landing Page
+![Landing Page](screenshots/homepage.png)
+
+### Events Dashboard
+![Events Dashboard](screenshots/eventspage.png)
+
+### Booking Confirmation & Celebration
+![Booking Confirmation](screenshots/event%20booking%20confirmation.png)
+
+### My Bookings
+![My Bookings](screenshots/mybookings.png)
+
+### Admin Events Management
+![Admin Events List](screenshots/eventlistadmin.png)
+
+### Admin Create Event
+![Create Event](screenshots/create%20event.png)
+
 ## 🏗️ Tech Stack
 
 ### Backend
